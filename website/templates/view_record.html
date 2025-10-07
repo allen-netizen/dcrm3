@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block body %}
+    <div class="container">
+        <div>
+            <h3>{{ record.first_name }}</h3>
+            <h3>{{ record.last_name }}</h3>
+            <h3>{{ record.city }}</h3>
+        </div>
+        <br/>
+        <div>
+            <a href="{% url 'delete_record' record.id %}">Delete</a>
+            <a href="{% url 'update_record' record.id %}">Update</a>
+            <a href="{% url 'home' %}">Back</a>
+        </div>
+    </div>
+
+{% endblock %}

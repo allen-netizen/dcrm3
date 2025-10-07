@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block body %}
+    {% if user.is_authenticated %}
+        {% if records %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>City</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in records%}
+                        <tr>
+                            <td>{{ record.first_name }}</td>
+                            <td>{{ record.last_name }}</td>
+                            <td>{{ record.city }}</td>
+                            <td><a href="{% url 'view_record' record.id %}">view</a></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <h1 style="text-align:center">No Records Yet.</h1>
+        {% endif %}
+    {% else %}
+        <h1 style="text-align:center">Login</h1>
+        <div class="container">
+            <form method="POST" action="{% url 'home' %}">
+                {% csrf_token %}
+                <input type="text" name="username"  placeholder="username" required>
+                <br/><br/>
+                <input type="text" name="password" placeholder="password" required>
+                <br/><br/>
+                <div>
+                    <button type="submit">Login</button>
+                </div>
+            </form>
+        </div>
+    {% endif %}
+{% endblock %}

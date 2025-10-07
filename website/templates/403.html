@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+
+{% block body %}
+  <div style="text-align:center; margin-top:80px;">
+      <h1 style="color:red;">403 - Forbidden</h1>
+      <p>You don’t have permission to access this page.</p>
+      <a href="{% url 'home' %}" style="color:blue; text-decoration:none;">Return Home</a>
+  </div>
+{% endblock %}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Django CRM</title>
+        <style>
+            .body {
+                background-color:azure;
+                font-family:Tahoma,Arial, Helvetica, sans-serif;
+            }
+            .navbar {
+                background-color:black;
+                border-radius:3px;
+                display:flex;
+                padding:10px;
+                justify-content:space-between;
+                align-items:center;
+            
+            }
+            .navbar .brand {
+                font-weight:bold;
+                font-size:1.5em;
+                color:white;
+            }
+            .navbar a{
+                color:white;
+                font-weight:bold;
+                text-decoration: none;
+            }
+            .navbar a:hover {
+                color:peru;
+            }
+            .container {
+                display:flex;
+                flex-direction:column;
+                width:clamp(400px, 70%, 500px);
+                position:relative;
+                top:40px;
+                left:35%;
+                border-radius:5px;
+                box-shadow: 0 8px 12px rgba(0,0,0,0.1);
+                padding:10px;
+            }
+            .alert {
+                background-color:aliceblue;
+                border-radius:5px;
+                padding:3px;
+                margin:3px;
+                position:absolute;
+                top:50px;
+                left:35%;
+            }
+            .alert .close-btn {
+                background-color:none;
+                color:black;
+                padding:3px;
+                margin:3px;
+                cursor:pointer;
+                position:relative;
+            }
+            .alert .close-btn:hover {
+                color:red;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="navbar">
+            <div class="brand"><a href="{% url 'home' %}">Django CRM</a></div>
+            {% if user.is_authenticated %}
+                <div>
+                    <a href="{% url 'add_record' %}">Add Record</a>
+                    <a href="{% url 'password_change' %}">Change Password</a>
+                    <a href="{% url 'logout_user' %}">Logout</a>
+                </div>
+            {% else %}
+                <div>
+                    <a href="{% url 'register' %}">Register</a>
+                    <a href="{% url 'home' %}">Login</a>
+                </div>
+            {% endif %}
+        </div>
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert" id="alert-box">
+                    {{ message }}
+                    <button class="close-btn" onclick="document.getElementById('alert-box').style.display='none';", arial-label="close">x</button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block body %}
+
+        {% endblock %}
+    </body>
+</html>
